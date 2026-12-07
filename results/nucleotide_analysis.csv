@@ -1,0 +1,5 @@
+Gene,Accession,Description,Sequence_Length_bp,A_Count,T_Count,G_Count,C_Count,GC_Percentage
+BRCA1,NM_007294.4,"Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 1, mRNA",7088,2368,1759,1585,1376,41.77
+TP53,NM_000546.6,"Homo sapiens tumor protein p53 (TP53), transcript variant 1, mRNA",2512,532,639,621,720,53.38
+EGFR,NM_005228.5,"Homo sapiens epidermal growth factor receptor (EGFR), transcript variant 1, mRNA",9905,2736,2436,2282,2451,47.78
+MYC,NM_002467.6,"Homo sapiens MYC proto-oncogene, bHLH transcription factor (MYC), transcript variant 1, mRNA",3721,989,917,856,959,48.78
