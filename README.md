@@ -147,3 +147,97 @@ It provides a reproducible starting point for computational analysis of cancer-a
 
 **Developed as an academic bioinformatics project.**
 
+
+## Biological Interpretation and Cancer Relevance
+
+The four selected genes — BRCA1, TP53, EGFR, and MYC — are important in cancer biology because they participate in different cellular processes, including DNA repair, cell-cycle regulation, growth-factor signalling, and gene expression.
+
+### 1. BRCA1 – DNA Repair and Genome Stability
+
+- **Full name:** BRCA1 DNA Repair Associated
+- **Biological function:** BRCA1 plays an important role in repairing damaged DNA, particularly through homologous recombination.
+- **Cancer relevance:** Harmful alterations that impair BRCA1 function can increase susceptibility to breast and ovarian cancers.
+- **Project connection:** The reference mRNA sequence has a length of 7,088 bp and a GC content of 41.77%.
+
+### 2. TP53 – Tumour Suppressor and Cell-Cycle Regulation
+
+- **Full name:** Tumour Protein p53
+- **Biological function:** TP53 encodes the p53 protein, which responds to cellular stress and DNA damage. It can regulate cell-cycle arrest, DNA repair, senescence, and apoptosis.
+- **Cancer relevance:** Loss of normal p53 function can allow cells with damaged DNA to continue dividing. TP53 alterations are common in many cancer types.
+- **Project connection:** The reference mRNA sequence has a length of 2,512 bp and a GC content of 53.38%.
+
+### 3. EGFR – Growth-Factor Signalling
+
+- **Full name:** Epidermal Growth Factor Receptor
+- **Biological function:** EGFR encodes a cell-surface receptor involved in signalling pathways that regulate cell growth, survival, and proliferation.
+- **Cancer relevance:** Certain EGFR mutations, amplification events, or abnormal activation can contribute to uncontrolled cell growth. EGFR is also an important therapeutic target in selected cancers.
+- **Project connection:** The reference mRNA sequence has a length of 9,905 bp and a GC content of 47.78%.
+
+### 4. MYC – Transcriptional Regulation and Cell Growth
+
+- **Full name:** MYC Proto-Oncogene, bHLH Transcription Factor
+- **Biological function:** MYC encodes a transcription factor that regulates genes involved in cell growth, metabolism, proliferation, and protein synthesis.
+- **Cancer relevance:** MYC overexpression, amplification, or rearrangement can contribute to uncontrolled cellular proliferation in several cancers.
+- **Project connection:** The reference mRNA sequence has a length of 3,721 bp and a GC content of 48.78%.
+
+### Comparative Biological Analysis
+
+| Gene | Main function | Cancer-related role | GC content |
+|---|---|---|---:|
+| BRCA1 | DNA repair | Tumour suppressor | 41.77% |
+| TP53 | Cell-cycle regulation | Tumour suppressor | 53.38% |
+| EGFR | Growth-factor signalling | Proto-oncogene | 47.78% |
+| MYC | Transcriptional regulation | Proto-oncogene | 48.78% |
+
+### Interpretation of Sequence and Protein Properties
+
+The nucleotide analysis showed differences in transcript length and GC content among the four genes. TP53 had the highest GC content (53.38%), while BRCA1 had the lowest (41.77%).
+
+The protein analysis also demonstrated differences in protein length and predicted molecular weight:
+
+- BRCA1: 1,863 amino acids; approximately 207.72 kDa.
+- TP53: 393 amino acids; approximately 43.65 kDa.
+- EGFR: 1,210 amino acids; approximately 134.28 kDa.
+- MYC: 454 amino acids; approximately 50.56 kDa.
+
+These differences reflect the distinct sizes and biological characteristics of the encoded proteins.
+
+**Important scientific note:** GC content, transcript length, protein length, molecular weight, and theoretical isoelectric point are basic sequence-derived properties. They do not independently establish whether a gene is oncogenic, tumour-suppressive, mutated, or clinically significant. Cancer relevance must be interpreted using established biological evidence and additional functional or clinical studies.
+
+### Overall Biological Significance
+
+This comparative analysis demonstrates how bioinformatics tools can be used to examine reference gene sequences and their encoded protein properties. Combining computational sequence analysis with biological knowledge helps connect molecular characteristics to important cancer-related pathways.
+
+The project provides a foundation for further studies involving mutation analysis, gene expression profiling, protein structure analysis, and computational drug discovery.
+
+
+## Scientific References
+
+The biological functions and cancer relevance described in this project were reviewed using the following authoritative resources:
+
+1. **NCBI Gene – BRCA1 (Gene ID: 672)**  
+   https://www.ncbi.nlm.nih.gov/gene/672
+
+2. **NCBI Gene – TP53 (Gene ID: 7157)**  
+   https://www.ncbi.nlm.nih.gov/gene/7157
+
+3. **NCBI Gene – EGFR (Gene ID: 1956)**  
+   https://www.ncbi.nlm.nih.gov/gene/1956
+
+4. **NCBI Gene – MYC (Gene ID: 4609)**  
+   https://www.ncbi.nlm.nih.gov/gene/4609
+
+5. **NCBI Nucleotide Database – RefSeq Records**  
+   https://www.ncbi.nlm.nih.gov/nuccore/
+
+### Data Sources and Reference Sequences
+
+The nucleotide sequences used in this project were obtained from the NCBI RefSeq database in GenBank format.
+
+- BRCA1: NM_007294.4
+- TP53: NM_000546.6
+- EGFR: NM_005228.5
+- MYC: NM_002467.6
+
+These are human reference mRNA transcript records. The biological interpretation is based on established gene functions and is not a clinical assessment.
+
