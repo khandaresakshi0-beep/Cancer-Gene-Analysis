@@ -1,25 +1,29 @@
-# Cancer Gene Analysis Using Python and Bioinformatics
+# Comparative Bioinformatics Analysis of Cancer-Associated Genes Using Python
 
 ## Project Overview
 
-This project is a Python-based bioinformatics pipeline for comparative analysis of four human cancer-associated genes: **BRCA1, TP53, EGFR, and MYC**.
+This project is a Python-based bioinformatics study for the comparative analysis of four human cancer-associated genes: **BRCA1, TP53, EGFR, and MYC**.
 
-It analyzes their reference mRNA sequences and annotated protein-coding regions to calculate nucleotide composition, GC percentage, protein length, molecular weight, and theoretical isoelectric point (pI).
+The project uses reference mRNA sequences and annotated protein-coding regions obtained from the NCBI RefSeq database. It combines sequence analysis, protein characterization, biological interpretation, literature-based gene classification, and scientific visualization.
 
-The pipeline generates CSV reports and scientific comparison graphs to support biological data interpretation.
+Python and Biopython are used to calculate nucleotide composition, GC percentage, protein length, molecular weight, and theoretical isoelectric point (pI). Additional scripts generate gene-function comparisons and literature-based classification summaries.
 
-## Objectives
+The project demonstrates how computational tools can connect molecular sequence characteristics with established biological knowledge of cancer-associated genes.
 
-- Retrieve and analyze reference mRNA sequences.
-- Calculate A, T, G, and C nucleotide composition.
-- Determine GC percentage for each gene.
-- Extract annotated coding sequences (CDS) and protein translations.
+## Project Objectives
+
+- Analyze reference mRNA sequences of four cancer-associated genes.
+- Calculate nucleotide composition and GC percentage.
+- Extract annotated coding sequences and protein translations.
 - Calculate protein length, molecular weight, and theoretical pI.
-- Generate comparative graphs and structured CSV reports.
+- Compare the biological functions of selected genes.
+- Classify the genes as tumour suppressors or proto-oncogenes using established biological literature.
+- Generate comparative graphs and CSV reports.
+- Organize the analysis into reproducible Python scripts.
 
-## Genes Analyzed
+## Genes Selected for Analysis
 
-| Gene | RefSeq mRNA Accession | Sequence Length |
+| Gene | RefSeq mRNA Accession | Transcript Length |
 |---|---|---:|
 | BRCA1 | NM_007294.4 | 7,088 bp |
 | TP53 | NM_000546.6 | 2,512 bp |
@@ -28,52 +32,178 @@ The pipeline generates CSV reports and scientific comparison graphs to support b
 
 ## Tools and Technologies
 
-- Python
-- Biopython
-- Matplotlib
-- CSV
-- NCBI RefSeq / GenBank
-- Visual Studio Code
+- **Programming:** Python
+- **Bioinformatics:** Biopython
+- **Data visualization:** Matplotlib
+- **Data handling:** Python CSV module
+- **Sequence database:** NCBI RefSeq / GenBank
+- **Development environment:** Visual Studio Code
+- **Version control:** Git and GitHub
 
-## Analysis Performed
+## Project Workflow
 
-### 1. Nucleotide Sequence Analysis
-- A, T, G, and C nucleotide counts
-- Total reference mRNA sequence length
-- GC percentage calculation
+The project follows three main computational analysis stages.
 
-### 2. Protein Characterization
-- CDS length
-- Protein sequence length
-- Molecular weight
-- Theoretical isoelectric point (pI)
+```mermaid
+flowchart TD
+    A[NCBI RefSeq Reference Sequences] --> B[GenBank Files]
+    B --> C[Python and Biopython Analysis]
+    C --> D[Nucleotide Composition and GC Percentage]
+    C --> E[CDS Extraction and Protein Characterization]
+    D --> F[CSV Reports and Graphs]
+    E --> F
+    G[Literature-Based Gene Information] --> H[Gene Classification and Biological Comparison]
+    H --> I[Classification Graph and Summary CSV]
+    F --> J[Comparative Biological Interpretation]
+    I --> J
+```
 
-### 3. Data Visualization
-Three comparative bar graphs are generated:
+## Methodology
 
-- `gc_comparison.png`
-- `protein_length_comparison.png`
-- `protein_weight_comparison.png`
+### 1. Reference Sequence Collection
+
+Reference mRNA records for BRCA1, TP53, EGFR, and MYC were obtained from NCBI RefSeq in GenBank format.
+
+Each GenBank record contains nucleotide sequence information and annotated features, including coding sequences (CDS) and protein translations where available.
+
+### 2. Nucleotide Sequence Analysis
+
+The following parameters were calculated:
+
+- Total mRNA sequence length.
+- Adenine (A) count.
+- Thymine (T) count.
+- Guanine (G) count.
+- Cytosine (C) count.
+- GC percentage.
+
+GC percentage was calculated using:
+
+**GC% = [(G + C) / (A + T + G + C)] × 100**
+
+### 3. Protein Characterization
+
+Annotated CDS protein translations were analyzed to determine:
+
+- Protein sequence length in amino acids.
+- Theoretical molecular weight in Daltons (Da).
+- Theoretical isoelectric point (pI).
+
+Biopython's protein analysis functionality was used for these calculations.
+
+### 4. Gene Function Comparison
+
+The biological functions of the selected genes were compared using established gene annotations and biological literature.
+
+| Gene | Main Biological Function | Broad Classification |
+|---|---|---|
+| BRCA1 | DNA repair and genome stability | Tumour suppressor |
+| TP53 | Cell-cycle regulation and apoptosis | Tumour suppressor |
+| EGFR | Growth-factor receptor signalling | Proto-oncogene |
+| MYC | Transcriptional regulation | Proto-oncogene |
+
+### 5. Literature-Based Comparison
+
+A structured CSV dataset was created to organize information about:
+
+- Gene identifiers.
+- Gene classification.
+- Normal biological functions.
+- Major biological pathways.
+- Cancer relevance.
+- Potential therapeutic relevance.
+- Scientific reference links.
+
+A Python script reads this dataset, summarizes the selected genes, and generates a classification graph and comparison table.
 
 ## Project Results
 
-### Nucleotide Analysis
+### 1. Nucleotide Analysis
 
-| Gene | GC Percentage |
-|---|---:|
-| BRCA1 | 41.77% |
-| TP53 | 53.38% |
-| EGFR | 47.78% |
-| MYC | 48.78% |
+| Gene | Transcript Length | GC Percentage |
+|---|---:|---:|
+| BRCA1 | 7,088 bp | 41.77% |
+| TP53 | 2,512 bp | 53.38% |
+| EGFR | 9,905 bp | 47.78% |
+| MYC | 3,721 bp | 48.78% |
 
-### Protein Analysis
+**Observation:** TP53 showed the highest GC percentage (53.38%), whereas BRCA1 showed the lowest (41.77%) among the selected reference transcripts.
 
-| Gene | Protein Length (aa) | Molecular Weight (Da) | Theoretical pI |
+### 2. Protein Characterization
+
+| Gene | Protein Length | Molecular Weight | Theoretical pI |
 |---|---:|---:|---:|
-| BRCA1 | 1,863 | 207,718.53 | 5.29 |
-| TP53 | 393 | 43,652.71 | 6.33 |
-| EGFR | 1,210 | 134,276.04 | 6.26 |
-| MYC | 454 | 50,564.48 | 5.28 |
+| BRCA1 | 1,863 aa | 207,718.53 Da | 5.29 |
+| TP53 | 393 aa | 43,652.71 Da | 6.33 |
+| EGFR | 1,210 aa | 134,276.04 Da | 6.26 |
+| MYC | 454 aa | 50,564.48 Da | 5.28 |
+
+**Observation:** BRCA1 had the longest protein sequence and highest predicted molecular weight among the four proteins analyzed.
+
+### 3. Generated Visualizations
+
+The project generates the following five comparison graphs.
+
+**GC Content Comparison**
+
+![GC Content Comparison](results/gc_comparison.png)
+
+**Protein Length Comparison**
+
+![Protein Length Comparison](results/protein_length_comparison.png)
+
+**Protein Molecular Weight Comparison**
+
+![Protein Molecular Weight Comparison](results/protein_weight_comparison.png)
+
+**Gene Function Comparison**
+
+![Gene Function Comparison](results/gene_function_comparison.png)
+
+**Cancer-Related Gene Classification**
+
+![Cancer Gene Classification](results/cancer_gene_classification.png)
+
+### 4. Literature-Based Gene Classification
+
+The four selected genes were classified into two broad groups:
+
+| Classification | Genes | Number |
+|---|---|---:|
+| Tumour Suppressor | BRCA1, TP53 | 2 |
+| Proto-oncogene | EGFR, MYC | 2 |
+
+This classification represents the four genes selected for this project, not the overall distribution of gene classes in cancer.
+
+## Biological Interpretation and Cancer Relevance
+
+### BRCA1 – DNA Repair and Genome Stability
+
+- **Full name:** BRCA1 DNA Repair Associated.
+- **Function:** Participates in DNA damage response and homologous recombination repair.
+- **Cancer relevance:** Harmful alterations affecting BRCA1 function can increase susceptibility to breast, ovarian, and other cancers.
+- **Therapeutic relevance:** PARP inhibitors are used in selected cancers with qualifying BRCA1/BRCA2 alterations.
+
+### TP53 – Tumour Suppression and Cell-Cycle Regulation
+
+- **Full name:** Tumour Protein p53.
+- **Function:** Regulates cell-cycle arrest, apoptosis, senescence, and responses to DNA damage.
+- **Cancer relevance:** Loss or alteration of normal TP53 function can contribute to cancer development.
+- **Therapeutic relevance:** Restoration of p53 pathway activity is an area of therapeutic research.
+
+### EGFR – Growth-Factor Signalling
+
+- **Full name:** Epidermal Growth Factor Receptor.
+- **Function:** Encodes a cell-surface receptor involved in pathways regulating cell growth, survival, and proliferation.
+- **Cancer relevance:** Certain EGFR alterations can contribute to abnormal growth signalling in cancers, including selected lung cancers.
+- **Therapeutic relevance:** EGFR-targeted therapies are used in selected cancers with appropriate molecular alterations.
+
+### MYC – Transcriptional Regulation
+
+- **Full name:** MYC Proto-Oncogene, bHLH Transcription Factor.
+- **Function:** Regulates genes involved in cell growth, metabolism, proliferation, and protein synthesis.
+- **Cancer relevance:** MYC amplification, overexpression, or rearrangement can contribute to uncontrolled cell proliferation in several cancers.
+- **Therapeutic relevance:** MYC-directed therapeutic strategies remain an active area of research.
 
 ## Project Structure
 
@@ -84,18 +214,25 @@ Cancer_Gene_Analysis/
 │   ├── BRCA1.gb
 │   ├── TP53.gb
 │   ├── EGFR.gb
-│   └── MYC.gb
+│   ├── MYC.gb
+│   └── cancer_gene_literature.csv
 │
 ├── results/
 │   ├── nucleotide_analysis.csv
 │   ├── protein_analysis.csv
+│   ├── cancer_gene_literature_summary.csv
 │   ├── gc_comparison.png
 │   ├── protein_length_comparison.png
-│   └── protein_weight_comparison.png
+│   ├── protein_weight_comparison.png
+│   ├── gene_function_comparison.png
+│   └── cancer_gene_classification.png
 │
 ├── scripts/
-│   └── main.py
+│   ├── main.py
+│   ├── gene_function_comparison.py
+│   └── cancer_gene_literature_analysis.py
 │
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
@@ -105,139 +242,84 @@ Cancer_Gene_Analysis/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/khandaresakshi0-beep/Cancer-Gene-Analysis.git
+cd Cancer-Gene-Analysis
 ```
 
-### 2. Install dependencies
+### 2. Create and activate a virtual environment (recommended)
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the analysis
+### 4. Run the main sequence and protein analysis
 
 ```bash
 python scripts/main.py
 ```
 
-The generated CSV files and graphs will be saved in the `results` directory.
+### 5. Generate the gene-function comparison graph
 
-## Data Source
+```bash
+python scripts/gene_function_comparison.py
+```
 
-Sequence records were obtained from the **NCBI RefSeq database** in GenBank format.
+### 6. Run the literature-based analysis
 
-The analysis uses the specified reference mRNA transcript versions listed above.
+```bash
+python scripts/cancer_gene_literature_analysis.py
+```
 
-NCBI: https://www.ncbi.nlm.nih.gov/refseq/
+The generated CSV reports and graphs are saved in the `results` directory.
 
-## Limitations
+## Scientific References and Data Sources
 
-- This project analyzes reference transcript sequences, not patient-specific samples.
-- The selected transcript variant can influence sequence and protein characteristics.
-- Theoretical protein properties are computational estimates, not experimental measurements.
-- The analysis does not identify cancer-causing mutations or provide clinical diagnoses.
+The following NCBI resources were used to review gene functions and biological relevance:
 
-## Conclusion
+1. [NCBI Gene – BRCA1 (Gene ID: 672)](https://www.ncbi.nlm.nih.gov/gene/672)
+2. [NCBI Gene – TP53 (Gene ID: 7157)](https://www.ncbi.nlm.nih.gov/gene/7157)
+3. [NCBI Gene – EGFR (Gene ID: 1956)](https://www.ncbi.nlm.nih.gov/gene/1956)
+4. [NCBI Gene – MYC (Gene ID: 4609)](https://www.ncbi.nlm.nih.gov/gene/4609)
+5. [NCBI Nucleotide Database](https://www.ncbi.nlm.nih.gov/nuccore/)
+6. [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/)
 
-This project demonstrates the application of Python and Biopython in sequence analysis, protein characterization, biological data processing, and scientific visualization.
-
-It provides a reproducible starting point for computational analysis of cancer-associated gene reference sequences.
-
----
-
-**Developed as an academic bioinformatics project.**
-
-
-## Biological Interpretation and Cancer Relevance
-
-The four selected genes — BRCA1, TP53, EGFR, and MYC — are important in cancer biology because they participate in different cellular processes, including DNA repair, cell-cycle regulation, growth-factor signalling, and gene expression.
-
-### 1. BRCA1 – DNA Repair and Genome Stability
-
-- **Full name:** BRCA1 DNA Repair Associated
-- **Biological function:** BRCA1 plays an important role in repairing damaged DNA, particularly through homologous recombination.
-- **Cancer relevance:** Harmful alterations that impair BRCA1 function can increase susceptibility to breast and ovarian cancers.
-- **Project connection:** The reference mRNA sequence has a length of 7,088 bp and a GC content of 41.77%.
-
-### 2. TP53 – Tumour Suppressor and Cell-Cycle Regulation
-
-- **Full name:** Tumour Protein p53
-- **Biological function:** TP53 encodes the p53 protein, which responds to cellular stress and DNA damage. It can regulate cell-cycle arrest, DNA repair, senescence, and apoptosis.
-- **Cancer relevance:** Loss of normal p53 function can allow cells with damaged DNA to continue dividing. TP53 alterations are common in many cancer types.
-- **Project connection:** The reference mRNA sequence has a length of 2,512 bp and a GC content of 53.38%.
-
-### 3. EGFR – Growth-Factor Signalling
-
-- **Full name:** Epidermal Growth Factor Receptor
-- **Biological function:** EGFR encodes a cell-surface receptor involved in signalling pathways that regulate cell growth, survival, and proliferation.
-- **Cancer relevance:** Certain EGFR mutations, amplification events, or abnormal activation can contribute to uncontrolled cell growth. EGFR is also an important therapeutic target in selected cancers.
-- **Project connection:** The reference mRNA sequence has a length of 9,905 bp and a GC content of 47.78%.
-
-### 4. MYC – Transcriptional Regulation and Cell Growth
-
-- **Full name:** MYC Proto-Oncogene, bHLH Transcription Factor
-- **Biological function:** MYC encodes a transcription factor that regulates genes involved in cell growth, metabolism, proliferation, and protein synthesis.
-- **Cancer relevance:** MYC overexpression, amplification, or rearrangement can contribute to uncontrolled cellular proliferation in several cancers.
-- **Project connection:** The reference mRNA sequence has a length of 3,721 bp and a GC content of 48.78%.
-
-### Comparative Biological Analysis
-
-| Gene | Main function | Cancer-related role | GC content |
-|---|---|---|---:|
-| BRCA1 | DNA repair | Tumour suppressor | 41.77% |
-| TP53 | Cell-cycle regulation | Tumour suppressor | 53.38% |
-| EGFR | Growth-factor signalling | Proto-oncogene | 47.78% |
-| MYC | Transcriptional regulation | Proto-oncogene | 48.78% |
-
-### Interpretation of Sequence and Protein Properties
-
-The nucleotide analysis showed differences in transcript length and GC content among the four genes. TP53 had the highest GC content (53.38%), while BRCA1 had the lowest (41.77%).
-
-The protein analysis also demonstrated differences in protein length and predicted molecular weight:
-
-- BRCA1: 1,863 amino acids; approximately 207.72 kDa.
-- TP53: 393 amino acids; approximately 43.65 kDa.
-- EGFR: 1,210 amino acids; approximately 134.28 kDa.
-- MYC: 454 amino acids; approximately 50.56 kDa.
-
-These differences reflect the distinct sizes and biological characteristics of the encoded proteins.
-
-**Important scientific note:** GC content, transcript length, protein length, molecular weight, and theoretical isoelectric point are basic sequence-derived properties. They do not independently establish whether a gene is oncogenic, tumour-suppressive, mutated, or clinically significant. Cancer relevance must be interpreted using established biological evidence and additional functional or clinical studies.
-
-### Overall Biological Significance
-
-This comparative analysis demonstrates how bioinformatics tools can be used to examine reference gene sequences and their encoded protein properties. Combining computational sequence analysis with biological knowledge helps connect molecular characteristics to important cancer-related pathways.
-
-The project provides a foundation for further studies involving mutation analysis, gene expression profiling, protein structure analysis, and computational drug discovery.
-
-
-## Scientific References
-
-The biological functions and cancer relevance described in this project were reviewed using the following authoritative resources:
-
-1. **NCBI Gene – BRCA1 (Gene ID: 672)**  
-   https://www.ncbi.nlm.nih.gov/gene/672
-
-2. **NCBI Gene – TP53 (Gene ID: 7157)**  
-   https://www.ncbi.nlm.nih.gov/gene/7157
-
-3. **NCBI Gene – EGFR (Gene ID: 1956)**  
-   https://www.ncbi.nlm.nih.gov/gene/1956
-
-4. **NCBI Gene – MYC (Gene ID: 4609)**  
-   https://www.ncbi.nlm.nih.gov/gene/4609
-
-5. **NCBI Nucleotide Database – RefSeq Records**  
-   https://www.ncbi.nlm.nih.gov/nuccore/
-
-### Data Sources and Reference Sequences
-
-The nucleotide sequences used in this project were obtained from the NCBI RefSeq database in GenBank format.
+### Reference mRNA Records
 
 - BRCA1: NM_007294.4
 - TP53: NM_000546.6
 - EGFR: NM_005228.5
 - MYC: NM_002467.6
 
-These are human reference mRNA transcript records. The biological interpretation is based on established gene functions and is not a clinical assessment.
+## Limitations
 
+- This project analyzes reference mRNA sequences, not patient-specific genomic or transcriptomic samples.
+- Results depend on the selected reference transcript variants and their annotations.
+- Protein molecular weight and theoretical pI are computational predictions, not experimental measurements.
+- The analysis does not identify cancer-causing mutations or establish the clinical significance of genetic variants.
+- Gene classification and cancer relevance are based on established biological knowledge and the selected literature sources.
+- The classification graph summarizes only the four genes included in this study.
+- The project does not provide a clinical diagnosis or treatment recommendation.
+
+## Conclusion
+
+This project demonstrates the application of Python and bioinformatics tools to comparative analysis of cancer-associated reference genes.
+
+By combining nucleotide composition analysis, protein characterization, biological interpretation, literature-based classification, and scientific visualization, the project illustrates how computational approaches can support the understanding of molecular features and cancer-related biological processes.
+
+It also provides practical experience in biological data processing, reproducible scripting, scientific reporting, and GitHub-based project documentation.
+
+---
+
+**Developed as an academic project in MSc Bioinformatics.**
